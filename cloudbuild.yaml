@@ -1,0 +1,33 @@
+steps:
+  # Build the API image
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-api'
+    args: ['build', '-t', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-api:latest', '.']
+
+  # Build the Web image
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-web'
+    args: ['build', '-t', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-web:latest', './web']
+
+  # Push the API image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-api'
+    args: ['push', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-api:latest']
+    waitFor: ['build-api']
+
+  # Push the Web image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'push-web'
+    args: ['push', '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-web:latest']
+    waitFor: ['build-web']
+
+images:
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-api:latest'
+  - '${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPOSITORY}/vibe-dino-web:latest'
+
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: vibe-dino-repo
+
+options:
+  logging: CLOUD_LOGGING_ONLY

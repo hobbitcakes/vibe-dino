@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dino-black text-gray-100 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vibe-500 disabled:pointer-events-none disabled:opacity-50 active:scale-95;
+  }
+  .btn-primary {
+    @apply bg-vibe-600 text-white hover:bg-vibe-500 shadow-lg shadow-vibe-600/20;
+  }
+  .btn-secondary {
+    @apply bg-dino-card text-gray-300 border border-dino-border hover:bg-dino-border hover:text-white;
+  }
+  .card {
+    @apply rounded-xl border border-dino-border bg-dino-card text-gray-100 shadow-xl;
+  }
+}
